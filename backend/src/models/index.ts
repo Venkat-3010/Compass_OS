@@ -18,26 +18,27 @@ export function setupAssociations(): void {
 
   // Thought associations
   Thought.belongsTo(User, { foreignKey: 'userId', onDelete: 'CASCADE' });
-  Thought.hasMany(Decision, { foreignKey: 'thoughtId', onDelete: 'SET NULL' });
+  Thought.hasMany(Decision, { foreignKey: 'thoughtId', onDelete: 'NO ACTION' });
   Thought.belongsToMany(Tag, {
     through: ThoughtTag,
     foreignKey: 'thoughtId',
     otherKey: 'tagId',
+    onDelete: 'CASCADE',
   });
 
   // Decision associations
   Decision.belongsTo(User, { foreignKey: 'userId', onDelete: 'CASCADE' });
-  Decision.belongsTo(Thought, { foreignKey: 'thoughtId', onDelete: 'SET NULL' });
-  Decision.hasMany(Experiment, { foreignKey: 'decisionId', onDelete: 'SET NULL' });
+  Decision.belongsTo(Thought, { foreignKey: 'thoughtId', onDelete: 'NO ACTION' });
+  Decision.hasMany(Experiment, { foreignKey: 'decisionId', onDelete: 'NO ACTION' });
 
   // Experiment associations
   Experiment.belongsTo(User, { foreignKey: 'userId', onDelete: 'CASCADE' });
-  Experiment.belongsTo(Decision, { foreignKey: 'decisionId', onDelete: 'SET NULL' });
-  Experiment.hasMany(Lesson, { foreignKey: 'experimentId', onDelete: 'SET NULL' });
+  Experiment.belongsTo(Decision, { foreignKey: 'decisionId', onDelete: 'NO ACTION' });
+  Experiment.hasMany(Lesson, { foreignKey: 'experimentId', onDelete: 'NO ACTION' });
 
   // Lesson associations
   Lesson.belongsTo(User, { foreignKey: 'userId', onDelete: 'CASCADE' });
-  Lesson.belongsTo(Experiment, { foreignKey: 'experimentId', onDelete: 'SET NULL' });
+  Lesson.belongsTo(Experiment, { foreignKey: 'experimentId', onDelete: 'NO ACTION' });
 
   // Review associations
   Review.belongsTo(User, { foreignKey: 'userId', onDelete: 'CASCADE' });
@@ -48,6 +49,7 @@ export function setupAssociations(): void {
     through: ThoughtTag,
     foreignKey: 'tagId',
     otherKey: 'thoughtId',
+    onDelete: 'NO ACTION',
   });
 }
 

@@ -21,7 +21,12 @@ export default function ExperimentsPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: (data: typeof form) => api.post('/experiments', data),
+    mutationFn: (data: typeof form) =>
+      api.post('/experiments', {
+        title: data.title.trim(),
+        hypothesis: data.hypothesis,
+        metricName: data.metric,
+      }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['experiments'] });
       setShowForm(false);

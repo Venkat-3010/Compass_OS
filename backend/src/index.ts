@@ -7,8 +7,12 @@ const PORT = process.env.PORT || 3000;
 
 async function start() {
   setupAssociations();
-  await sequelize.authenticate();
-  await sequelize.sync({ alter: true });
+  try {
+    await sequelize.authenticate();
+    await sequelize.sync({force: true});
+  } catch (err) {
+    console.dir(err, { depth: null });
+  }
   app.listen(PORT, () => console.log(`Compass OS backend running on port ${PORT}`));
 }
 

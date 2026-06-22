@@ -122,6 +122,12 @@ export async function refresh(req: Request, res: Response): Promise<void> {
       return;
     }
 
+    const user = await User.findOne({ where: { id: payload.id, email: payload.email } });
+    if (!user) {
+      res.status(401).json({ success: false, message: 'Session is no longer valid. Please sign in again.' });
+      return;
+    }
+
     const secret = process.env.JWT_SECRET!;
     const expiresIn = process.env.JWT_EXPIRES_IN || '15m';
     const accessToken = jwt.sign({ id: payload.id, email: payload.email }, secret, { expiresIn } as jwt.SignOptions);

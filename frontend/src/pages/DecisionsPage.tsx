@@ -22,7 +22,11 @@ export default function DecisionsPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: (data: typeof form) => api.post('/decisions', data),
+    mutationFn: (data: typeof form) =>
+      api.post('/decisions', {
+        title: data.title.trim(),
+        context: data.description,
+      }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['decisions'] });
       setShowForm(false);

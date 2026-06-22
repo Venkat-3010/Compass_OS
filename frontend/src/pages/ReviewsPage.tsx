@@ -8,6 +8,7 @@ export default function ReviewsPage() {
   const qc = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ weekStart: '', summary: '', focusScore: 50 });
+  const [createError, setCreateError] = useState('');
 
   const { data: reviews = [], isLoading } = useQuery<Review[]>({
     queryKey: ['reviews'],
@@ -15,11 +16,21 @@ export default function ReviewsPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: (data: typeof form) => api.post('/reviews', data),
+    mutationFn: (data: typeof form) =>
+      api.post('/reviews', {
+        reviewDate: data.weekStart,
+        wins: data.summary,
+        lessonsLearned: `Focus score: ${data.focusScore}`,
+      }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['reviews'] });
       setShowForm(false);
       setForm({ weekStart: '', summary: '', focusScore: 50 });
+      setCreateError('');
+    },
+    onError: (err: unknown) => {
+      const apiErr = err as { response?: { data?: { message?: string } } };
+      setCreateError(apiErr.response?.data?.message || 'Could not save review.');
     },
   });
 
@@ -52,6 +63,7 @@ export default function ReviewsPage() {
       {showForm && (
         <div className="card mb-6">
           <h3 className="text-sm font-semibold text-text-primary mb-4">New Weekly Review</h3>
+          {createError && <p className="text-xs text-error mb-3">{createError}</p>}
           <div className="mb-3">
             <label className="block text-xs font-medium text-text-secondary mb-1.5">
               Week Start Date

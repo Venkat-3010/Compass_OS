@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { User } from '../models';
 
 export interface AuthPayload {
   id: string;
@@ -16,7 +17,7 @@ declare global {
   }
 }
 
-export function authenticate(req: Request, res: Response, next: NextFunction): void {
+export async function authenticate(req: Request, res: Response, next: NextFunction): Promise<void> {
   const authHeader = req.headers['authorization'];
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     res.status(401).json({ success: false, message: 'No token provided' });
@@ -32,6 +33,13 @@ export function authenticate(req: Request, res: Response, next: NextFunction): v
 
   try {
     const payload = jwt.verify(token, secret) as AuthPayload;
+
+    const user = await User.findOne({ where: { id: payload.id, email: payload.email } });
+    if (!user) {
+      res.status(401).json({ success: false, message: 'Session is no longer valid. Please sign in again.' });
+      return;
+    }
+
     req.user = { id: payload.id, email: payload.email };
     next();
   } catch {

@@ -8,15 +8,21 @@ export default function QuickCapture({ onClose }: Props) {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSave = async () => {
     if (!title.trim()) return;
     setSaving(true);
+    setError('');
     try {
-      await api.post('/thoughts', { title, content });
+      await api.post('/thoughts', {
+        title: title.trim(),
+        description: content.trim() || title.trim(),
+      });
       onClose();
-    } catch (e) {
-      console.error(e);
+    } catch (e: unknown) {
+      const apiErr = e as { response?: { data?: { message?: string } } };
+      setError(apiErr.response?.data?.message || 'Capture failed. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -32,6 +38,7 @@ export default function QuickCapture({ onClose }: Props) {
           <h2 className="text-sm font-semibold text-text-primary">Quick Capture</h2>
           <button onClick={onClose} className="btn-ghost p-1"><X size={14} /></button>
         </div>
+        {error && <p className="text-xs text-error mb-3">{error}</p>}
         <input
           autoFocus
           className="input mb-3"

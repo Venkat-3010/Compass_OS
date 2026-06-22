@@ -8,6 +8,7 @@ export default function LessonsPage() {
   const qc = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: '', content: '' });
+  const [createError, setCreateError] = useState('');
 
   const { data: lessons = [], isLoading } = useQuery<Lesson[]>({
     queryKey: ['lessons'],
@@ -15,11 +16,20 @@ export default function LessonsPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: (data: typeof form) => api.post('/lessons', data),
+    mutationFn: (data: typeof form) =>
+      api.post('/lessons', {
+        title: data.title.trim(),
+        lesson: data.content.trim() || data.title.trim(),
+      }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['lessons'] });
       setShowForm(false);
       setForm({ title: '', content: '' });
+      setCreateError('');
+    },
+    onError: (err: unknown) => {
+      const apiErr = err as { response?: { data?: { message?: string } } };
+      setCreateError(apiErr.response?.data?.message || 'Could not save lesson.');
     },
   });
 
@@ -48,6 +58,7 @@ export default function LessonsPage() {
       {showForm && (
         <div className="card mb-6">
           <h3 className="text-sm font-semibold text-text-primary mb-4">New Lesson</h3>
+          {createError && <p className="text-xs text-error mb-3">{createError}</p>}
           <input
             className="input mb-3"
             placeholder="Lesson title"

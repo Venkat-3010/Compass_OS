@@ -8,6 +8,7 @@ export default function InboxPage() {
   const qc = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: '', content: '' });
+  const [createError, setCreateError] = useState('');
 
   const { data: thoughts = [], isLoading } = useQuery<Thought[]>({
     queryKey: ['thoughts'],
@@ -15,11 +16,20 @@ export default function InboxPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: (data: { title: string; content: string }) => api.post('/thoughts', data),
+    mutationFn: (data: { title: string; content: string }) =>
+      api.post('/thoughts', {
+        title: data.title.trim(),
+        description: data.content.trim() || data.title.trim(),
+      }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['thoughts'] });
       setShowForm(false);
       setForm({ title: '', content: '' });
+      setCreateError('');
+    },
+    onError: (err: unknown) => {
+      const apiErr = err as { response?: { data?: { message?: string } } };
+      setCreateError(apiErr.response?.data?.message || 'Could not capture thought.');
     },
   });
 
@@ -51,6 +61,7 @@ export default function InboxPage() {
       {showForm && (
         <div className="card mb-6">
           <h3 className="text-sm font-semibold text-text-primary mb-4">New Thought</h3>
+          {createError && <p className="text-xs text-error mb-3">{createError}</p>}
           <input
             className="input mb-3"
             placeholder="Title"
