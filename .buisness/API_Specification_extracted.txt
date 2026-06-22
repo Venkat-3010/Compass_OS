@@ -1,0 +1,87 @@
+﻿07_API_SPEC.md
+API Specification
+Base URL
+/api/v1
+
+Authentication
+POST /auth/register
+Create account
+POST /auth/login
+Authenticate user
+POST /auth/refresh
+Refresh token
+POST /auth/logout
+Logout
+
+Thoughts
+GET /thoughts
+Get thoughts
+GET /thoughts/:id
+Get thought
+POST /thoughts
+Create thought
+PUT /thoughts/:id
+Update thought
+DELETE /thoughts/:id
+Delete thought
+POST /thoughts/:id/archive
+Archive thought
+POST /thoughts/:id/convert-to-decision
+Convert thought into decision
+
+Decisions
+GET /decisions
+Get decisions
+GET /decisions/:id
+Get decision
+POST /decisions
+Create decision
+PUT /decisions/:id
+Update decision
+DELETE /decisions/:id
+Delete decision
+POST /decisions/:id/review
+Record outcome
+
+Experiments
+GET /experiments
+Get experiments
+GET /experiments/:id
+Get experiment
+POST /experiments
+Create experiment
+PUT /experiments/:id
+Update experiment
+POST /experiments/:id/complete
+Complete experiment
+POST /experiments/:id/archive
+Archive experiment
+
+Lessons
+GET /lessons
+Get lessons
+POST /lessons
+Create lesson
+PUT /lessons/:id
+Update lesson
+DELETE /lessons/:id
+Delete lesson
+
+Reviews
+GET /reviews
+Get reviews
+POST /reviews
+Create review
+PUT /reviews/:id
+Update review
+GET /reviews/latest
+Latest review
+
+Dashboard
+GET /dashboard
+Returns:
+Active thoughts
+Active decisions
+Active experiments
+Recent lessons
+Weekly focus

@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  body {
+    background-color: #0f0f12;
+    color: #f1f0f5;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 3px; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white px-4 py-2 rounded-md text-sm font-medium transition-all duration-150 hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent;
+  }
+  .btn-secondary {
+    @apply bg-bg-elevated border border-border text-text-primary px-4 py-2 rounded-md text-sm font-medium transition-all duration-150 hover:border-accent;
+  }
+  .btn-ghost {
+    @apply text-text-secondary px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 hover:text-text-primary hover:bg-bg-elevated;
+  }
+  .card {
+    @apply bg-bg-surface border border-border rounded-lg p-6;
+  }
+  .input {
+    @apply w-full bg-bg-elevated border border-border rounded-md px-3 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-accent transition-colors duration-150;
+  }
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-indigo { @apply badge bg-accent-muted text-accent-hover; }
+  .badge-green { @apply badge bg-green-900/30 text-green-400; }
+  .badge-yellow { @apply badge bg-yellow-900/30 text-yellow-400; }
+  .badge-red { @apply badge bg-red-900/30 text-red-400; }
+  .badge-gray { @apply badge bg-bg-elevated text-text-secondary; }
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-md text-sm text-text-secondary transition-all duration-150 cursor-pointer hover:text-text-primary hover:bg-bg-elevated;
+  }
+  .nav-item-active {
+    @apply nav-item text-text-primary bg-bg-elevated;
+  }
+}
